@@ -1,0 +1,314 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database' at line 1
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| ecommerce_db       |
+| ecommercee         |
+| ecommmece          |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+9 rows in set (0.08 sec)
+
+mysql> USE ecommerce_db;
+Database changed
+mysql> show tables;
+Empty set (0.01 sec)
+
+mysql> use ecommmecce;
+ERROR 1049 (42000): Unknown database 'ecommmecce'
+mysql> use ecommmece;
+Database changed
+mysql> show tables;
++---------------------+
+| Tables_in_ecommmece |
++---------------------+
+| customer            |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select*from customer;
++---------+------+--------+---------+
+| cust_id | name | city   | pincode |
++---------+------+--------+---------+
+| 101     | ABC  | MUMBAI |  400000 |
+| 102     | A    | Mumbai |  400001 |
+| 103     | B    | Thane  |  400003 |
++---------+------+--------+---------+
+3 rows in set (0.03 sec)
+
+mysql> alter table customer add eamilid VARCHAR(30);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC customer;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cust_id | varchar(10) | NO   | PRI | NULL    |       |
+| name    | varchar(30) | NO   |     | NULL    |       |
+| city    | varchar(20) | NO   |     | NULL    |       |
+| pincode | int         | NO   |     | NULL    |       |
+| eamilid | varchar(30) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> alter table customer modify name varchar(40);
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc customer;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cust_id | varchar(10) | NO   | PRI | NULL    |       |
+| name    | varchar(40) | YES  |     | NULL    |       |
+| city    | varchar(20) | NO   |     | NULL    |       |
+| pincode | int         | NO   |     | NULL    |       |
+| eamilid | varchar(30) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table customer rename colunm emailid to eamil_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'emailid to eamil_id' at line 1
+mysql> alter table customer rename column eamilid to email_id;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc customer;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| cust_id  | varchar(10) | NO   | PRI | NULL    |       |
+| name     | varchar(40) | YES  |     | NULL    |       |
+| city     | varchar(20) | NO   |     | NULL    |       |
+| pincode  | int         | NO   |     | NULL    |       |
+| email_id | varchar(30) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table customer to Customer_details;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to Customer_details' at line 1
+mysql> alter table customer rename to Customer_details;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc Customer_details;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| cust_id  | varchar(10) | NO   | PRI | NULL    |       |
+| name     | varchar(40) | YES  |     | NULL    |       |
+| city     | varchar(20) | NO   |     | NULL    |       |
+| pincode  | int         | NO   |     | NULL    |       |
+| email_id | varchar(30) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> drop column email;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'column email' at line 1
+mysql> alter table Customer_details drop email_id;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc Customer_details;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cust_id | varchar(10) | NO   | PRI | NULL    |       |
+| name    | varchar(40) | YES  |     | NULL    |       |
+| city    | varchar(20) | NO   |     | NULL    |       |
+| pincode | int         | NO   |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter table customer_detils set constraint cust_id primary key;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'set constraint cust_id primary key' at line 1
+mysql> alter table Customer_details add primary key(cust_id);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> desc custome4r_id;
+ERROR 1146 (42S02): Table 'ecommmece.custome4r_id' doesn't exist
+mysql> desc custometer_id;
+ERROR 1146 (42S02): Table 'ecommmece.custometer_id' doesn't exist
+mysql> desc customer_details;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cust_id | varchar(10) | NO   | PRI | NULL    |       |
+| name    | varchar(40) | YES  |     | NULL    |       |
+| city    | varchar(20) | NO   |     | NULL    |       |
+| pincode | int         | NO   |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> create table department(department_id int(10) primary key,dept_name varchar(30);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table department(dept_id varchar(30) Primary key,dept_name(30));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(30))' at line 1
+mysql> create table department(dept_id varchar(30) Primary key,dept_name varchar(30) );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table employee(emp_id varchar(30) primary key ,emp_name varchar(30),dept_id varchar(30),foreign key(dept_id) references department(dept_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> CREATE TABLE employee (
+    ->     emp_id VARCHAR(30) PRIMARY KEY,
+    ->     emp_name VARCHAR(30),
+    ->     dept_id VARCHAR(30),
+    ->     FOREIGN KEY (dept_id) REFERENCES department(dept_id)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| emp_id   | varchar(30) | NO   | PRI | NULL    |       |
+| emp_name | varchar(30) | YES  |     | NULL    |       |
+| dept_id  | varchar(30) | YES  | MUL | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> desc department;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dept_id   | varchar(30) | NO   | PRI | NULL    |       |
+| dept_name | varchar(30) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> insert into department values('D101' ,'HR'),('D102','IT');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select *from department;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+| D101    | HR        |
+| D102    | IT        |
++---------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> inseert into employee('E101','Amit','D101'),('E102','Abc','D102'),('E103','xyz','D101');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'inseert into employee('E101','Amit','D101'),('E102','Abc','D102'),('E103','xyz',' at line 1
+mysql> insert into employee('E101','Amit','D101'),('E102','Abc','D102'),('E103','xyz','D101');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''E101','Amit','D101'),('E102','Abc','D102'),('E103','xyz','D101')' at line 1
+mysql> insert into employee values('E101','Amit','D101'),('E102','Abc','D102'),('E103','xyz','D101');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+| E101   | Amit     | D101    |
+| E102   | Abc      | D102    |
+| E103   | xyz      | D101    |
++--------+----------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select * from department;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+| D101    | HR        |
+| D102    | IT        |
++---------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where dept-id='D101';
+ERROR 1054 (42S22): Unknown column 'dept' in 'where clause'
+mysql> select * from employee where dept_id='D101';
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+| E101   | Amit     | D101    |
+| E103   | xyz      | D101    |
++--------+----------+---------+
+2 rows in set (0.00 sec)
+
+mysql> insert into employee values('E105','Amitt','D101'),('E104','Abc','D102'),('E104','xyz','D102');
+ERROR 1062 (23000): Duplicate entry 'E104' for key 'employee.PRIMARY'
+mysql> insert into employee values('E105','Amitt','D101'),('E104','Abc','D102'),('E106','xyz','D102');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from emplpoyee;
+ERROR 1146 (42S02): Table 'ecommmece.emplpoyee' doesn't exist
+mysql> select * from employee;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+| E101   | Amit     | D101    |
+| E102   | Abc      | D102    |
+| E103   | xyz      | D101    |
+| E104   | Abc      | D102    |
+| E105   | Amitt    | D101    |
+| E106   | xyz      | D102    |
++--------+----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select * from student;
+ERROR 1146 (42S02): Table 'ecommmece.student' doesn't exist
+mysql> show tables;
++---------------------+
+| Tables_in_ecommmece |
++---------------------+
+| customer_details    |
+| department          |
+| employee            |
++---------------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from employee limit 5;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+| E101   | Amit     | D101    |
+| E102   | Abc      | D102    |
+| E103   | xyz      | D101    |
+| E104   | Abc      | D102    |
+| E105   | Amitt    | D101    |
++--------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from  employee;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+| E101   | Amit     | D101    |
+| E102   | Abc      | D102    |
+| E103   | xyz      | D101    |
+| E104   | Abc      | D102    |
+| E105   | Amitt    | D101    |
+| E106   | xyz      | D102    |
++--------+----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee limit 2;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+| E101   | Amit     | D101    |
+| E102   | Abc      | D102    |
++--------+----------+---------+
+2 rows in set (0.00 sec)
